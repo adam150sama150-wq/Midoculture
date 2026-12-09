@@ -41,10 +41,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .like{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:2px 10px;font:inherit;font-size:.72rem;cursor:pointer}
 .like.on{color:#ff5c8a;border-color:#ff5c8a}
 .codewrap{position:relative;margin-top:8px}
-pre{direction:ltr;text-align:left;background:#0b0f14;color:#e5e7eb;padding:30px 10px 10px;border-radius:10px;overflow:auto;font-size:.75rem}.copy{position:absolute;top:5px;left:5px;background:#374151;color:#e5e7eb;border:0;border-radius:6px;padding:2px 8px;font:inherit;font-size:.7rem;cursor:pointer}
+pre{direction:ltr;text-align:left;background:#0b0f14;color:#e5e7eb;padding:30px 10px 10px;border-radius:10px;overflow:auto;font-size:.75rem}
+.copy{position:absolute;top:5px;left:5px;background:#374151;color:#e5e7eb;border:0;border-radius:6px;padding:2px 8px;font:inherit;font-size:.7rem;cursor:pointer}
 #none{display:none;color:var(--muted);padding:14px 0;font-size:.9rem}
-footer{text-align:center;padding:26px 16px;color:var(--muted);font-size:.78rem}
-nav.bottom{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px;z-index:20}
+footer{text-align:center;padding:26px 16px;color:var(--muted);font-size:.78rem}nav.bottom{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px;z-index:20}
 nav.bottom button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:2px 10px}
 nav.bottom button b{font-size:1.15rem;font-weight:400}
 nav.bottom button.on{color:var(--accent)}
@@ -97,12 +97,12 @@ var arts=[
 {t:"الصحراء الكبرى",c:"جغرافيا",s:"أكبر صحراء حارة في العالم، وموجودة في شمال أفريقيا ومساحتها قريبة من مساحة أمريكا كلها."},
 {t:"البحر الأحمر",c:"جغرافيا",s:"بحر بين أفريقيا وآسيا، مشهور بالشعب المرجانية وأماكن الغوص فيه."},
 {t:"قارات العالم",c:"جغرافيا",s:"سبع قارات، أكبرها آسيا وأصغرها أستراليا، وكل قارة ليها مناخ وطبيعة مختلفة."},
-{t:"دورة الماء في الطبيعة",c:"علوم",s:"الشمس بتبخر المية من البحر، البخار بيتكاثف سحاب، وبعدها المطر بيرجع المية للأرض تاني."},{t:"الخلية",c:"علوم",s:"أصغر وحدة بناء في الكائن الحي، وفيها النواة اللي شايلة المعلومات الوراثية."},
+{t:"دورة الماء في الطبيعة",c:"علوم",s:"الشمس بتبخر المية من البحر، البخار بيتكاثف سحاب، وبعدها المطر بيرجع المية للأرض تاني."},
+{t:"الخلية",c:"علوم",s:"أصغر وحدة بناء في الكائن الحي، وفيها النواة اللي شايلة المعلومات الوراثية."},
 {t:"الجاذبية",c:"علوم",s:"قوة بتشد الأجسام لبعض، وهي اللي بتخلي الكواكب تلف حوالين الشمس وإحنا واقفين على الأرض."},
 {t:"المجموعة الشمسية",c:"علوم",s:"الشمس وتمانية كواكب بتلف حواليها، وأقرب كوكب ليها عطارد وأبعدها نبتون."},
 {t:"الكهرباء",c:"علوم",s:"حركة الإلكترونات في الموصلات، وبنستخدمها في كل حاجة تقريباً من اللمبة للموبايل."},
-{t:"كلمة اليوم: الإتقان",c:"عربي",s:"الإتقان معناه إجادة العمل وإحكامه، ومنه الحديث: إن الله يحب إذا عمل أحدكم عملاً أن يتقنه."},
-{t:"الفاعل مرفوع",c:"عربي",s:"الفاعل دايماً مرفوع، وعلامة رفعه الضمة في المفرد. مثال: نجحَ الطالبُ."},
+{t:"كلمة اليوم: الإتقان",c:"عربي",s:"الإتقان معناه إجادة العمل وإحكامه، ومنه الحديث: إن الله يحب إذا عمل أحدكم عملاً أن يتقنه."},{t:"الفاعل مرفوع",c:"عربي",s:"الفاعل دايماً مرفوع، وعلامة رفعه الضمة في المفرد. مثال: نجحَ الطالبُ."},
 {t:"مثل عربي",c:"عربي",s:"من جدّ وجد، ومن زرع حصد. يعني التعب بيرجع بنتيجة."},
 {t:"الخط العربي وأنواعه",c:"عربي",s:"من أشهر أنواعه النسخ والثلث والديواني والرقعة، وكل نوع ليه استخدامه وشكله."},
 {t:"التشبيه في البلاغة",c:"عربي",s:"تشبيه حاجة بحاجة تانية بأداة زي الكاف. مثال: العلمُ كالنورِ."},
@@ -134,17 +134,39 @@ if (age >= 18) {
 {t:"الوحدة الأولى: مصر بين النشأة والاستمرارية",c:"منهج التاريخ",s:"الوحدة بتشرح إزاي قامت الدولة المصرية القديمة، وإزاي استمرت عبر العصور رغم الأطماع الخارجية."},
 {t:"الدرس ١: بناء الدولة المصرية",c:"منهج التاريخ",s:"مفهوم الدولة وأركانها: الشعب، الحيز الجغرافي، السلطة، والقوة العسكرية، ومراحل تطور الدولة المصرية لعصرنا الحالي."},
 {t:"الدرس ٢: الدولة المصرية القديمة ومقاومة الاحتلال",c:"منهج التاريخ",s:"إزاي واجهت مصر الغزو الفارسي والروماني، والفرق بين مرحلة المقاومة ومرحلة التخطيط في مواجهة الاحتلال."},
-{t:"الدرس ٣: التحولات الكبرى في مصر (العصر الوسيط)",c:"منهج التاريخ",s:"تحول مصر من ولاية رومانية لمركز بيقود العالم الإسلامي، والدول الطولونية والإخشيدية والفاطمية والأيوبية والمملوكية، ومكانتها الإقليمية."},{t:"الدرس ٤: التحولات الكبرى في مصر (العصر الحديث)",c:"منهج التاريخ",s:"تشكّل الوعي المصري في التاريخ الحديث، والتحول السياسي، والمشروعات الحضارية الكبرى زي قناة السويس."},
+{t:"الدرس ٣: التحولات الكبرى في مصر (العصر الوسيط)",c:"منهج التاريخ",s:"تحول مصر من ولاية رومانية لمركز بيقود العالم الإسلامي، والدول الطولونية والإخشيدية والفاطمية والأيوبية والمملوكية، ومكانتها الإقليمية."},
+{t:"الدرس ٤: التحولات الكبرى في مصر (العصر الحديث)",c:"منهج التاريخ",s:"تشكّل الوعي المصري في التاريخ الحديث، والتحول السياسي، والمشروعات الحضارية الكبرى زي قناة السويس."},
 {t:"الوحدة الثانية: تحولات القوة وبناء الوعي",c:"منهج التاريخ",s:"الوحدة عن سياسات الاحتلال في مصر، وصمود الشعب، وثورة ٢٣ يوليو، والهوية الوطنية."},
 {t:"الدرس ١: سياسات الاحتلال بمصر",c:"منهج التاريخ",s:"سياسات فرنسا وبريطانيا للسيطرة على مصر، والمرحلة الانتقالية وبداية التدخل الأجنبي المباشر في شئونها."},
 {t:"الدرس ٢: صمود الشعب ومقاومة الاحتلال",c:"منهج التاريخ",s:"موقف الشعب المصري من الاحتلال، والثورة العرابية ١٨٨١-١٨٨٢، والوحدة الوطنية وثورة ١٩١٩."},
-{t:"الدرس ٣: ثورة ٢٣ يوليو والتحولات الكبرى",c:"منهج التاريخ",s:"ثورة ٢٣ يوليو كنقطة فاصلة في تاريخ مصر: النظام الحاكم، والإصلاح الزراعي، والتأميم، والتحولات السياسية والاقتصادية."},
-{t:"الدرس ٤: الهوية الوطنية في مواجهة الاستعمار الجديد",c:"منهج التاريخ",s:"أدوات الاستعمار الجديد، وحروب الجيل الرابع، ودور الإعلام، والهوية الوطنية في مواجهة الأفكار الهدامة."},
+{t:"الدرس ٣: ثورة ٢٣ يوليو والتحولات الكبرى",c:"منهج التاريخ",s:"ثورة ٢٣ يوليو كنقطة فاصلة في تاريخ مصر: النظام الحاكم، والإصلاح الزراعي، والتأميم، والتحولات السياسية والاقتصادية."},{t:"الدرس ٤: الهوية الوطنية في مواجهة الاستعمار الجديد",c:"منهج التاريخ",s:"أدوات الاستعمار الجديد، وحروب الجيل الرابع، ودور الإعلام، والهوية الوطنية في مواجهة الأفكار الهدامة."},
 {t:"الوحدة الثالثة: مصر وحركات التحرر في الوطن العربي",c:"منهج التاريخ",s:"الوحدة عن دور مصر الإقليمي ودعمها لحركات التحرر الوطني في الوطن العربي."},
 {t:"الدرس ١: محددات الدور المصري",c:"منهج التاريخ",s:"محددات الدور المصري إقليمياً وعالمياً: الجغرافيا والتاريخ، والسياسة الخارجية بعد ١٩٥٢."},
 {t:"الدرس ٢: حركات التحرر ضد الاحتلال الفرنسي والإيطالي",c:"منهج التاريخ",s:"الاستعمار الفرنسي في الجزائر والإيطالي في ليبيا، وآليات السيطرة، واستراتيجيات المقاومة المسلحة والسياسية."},
 {t:"الدرس ٣: حركات التحرر ضد النفوذ البريطاني",c:"منهج التاريخ",s:"النفوذ البريطاني في الوطن العربي، وأدوات السيطرة السياسية والاجتماعية، والمقاومة الوطنية."},
-{t:"الدرس ٤: الدور المصري الإقليمي والعالمي",c:"منهج التاريخ",s:"دور مصر في دعم حركات التحرر: التنسيق العربي، والدعم السياسي والثقافي، وبناء الوعي والهوية."}
+{t:"الدرس ٤: الدور المصري الإقليمي والعالمي",c:"منهج التاريخ",s:"دور مصر في دعم حركات التحرر: التنسيق العربي، والدعم السياسي والثقافي، وبناء الوعي والهوية."},
+{t:"التاريخ المصري (١)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الأول. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EgyptianHistory-Ar-EB-part1.pdf"},
+{t:"التاريخ المصري (٢)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الثاني. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EgyptianHistory-Ar-EB-part2.pdf"},
+{t:"اللغة العربية (١)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الأول. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Arabic-EB-part1.pdf"},
+{t:"اللغة العربية (٢)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الثاني. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Arabic-EB-part2.pdf"},
+{t:"اللغة العربية — القصة",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب القصة. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Story-Ar-EB.pdf"},
+{t:"English L1 (١)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الأول. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Eng-L1-EB-Part1.pdf"},
+{t:"English L1 (٢)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الثاني. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Eng-L1-EB-Part2.pdf"},
+{t:"البرمجة والذكاء الاصطناعي (١)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الأول. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part1.pdf"},
+{t:"البرمجة والذكاء الاصطناعي (٢)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الثاني. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part2.pdf"},
+{t:"اللغة العربية — أولى ثانوي",c:"كتب",s:"الثانوي العام · الصف الأول · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/arabic_1sec_t1.pdf"},
+{t:"English — أولى ثانوي",c:"كتب",s:"الثانوي العام · الصف الأول · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/English_1sec_t1.pdf"},
+{t:"التاريخ — أولى ثانوي",c:"كتب",s:"الثانوي العام · الصف الأول · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/History_Sec1_Tr1.pdf"},
+{t:"البرمجة — أولى ثانوي",c:"كتب",s:"الثانوي العام · الصف الأول · البرمجة والذكاء الاصطناعي بالعربي. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry1/Term1/StudentBook/ICT_AR__Sec1_Tr1.pdf"},{t:"اللغة العربية — تانية ثانوي",c:"كتب",s:"الثانوي العام · الصف الثاني · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/Arabic_language_Sec2_Tr1.pdf"},
+{t:"English — تانية ثانوي",c:"كتب",s:"الثانوي العام · الصف الثاني · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/English_language_2sec_t1.pdf"},
+{t:"التاريخ — تانية ثانوي",c:"كتب",s:"الثانوي العام · الصف الثاني · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry2/Term1/StudentBook/History_Sec2_Tr1.pdf"},
+{t:"اللغة العربية — تالتة ثانوي",c:"كتب",s:"الثانوي العام · الصف الثالث · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Sec3.pdf"},
+{t:"English — تالتة ثانوي",c:"كتب",s:"الثانوي العام · الصف الثالث · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf"},
+{t:"التاريخ — تالتة ثانوي",c:"كتب",s:"الثانوي العام · الصف الثالث · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/History_Sec3.pdf"},
+{t:"المنصة الرسمية للكتب",c:"كتب",s:"كل كتب الوزارة في مكان واحد. https://ellibrary.moe.gov.eg/"},
+{t:"قسم البكالوريا",c:"كتب",s:"كتب البكالوريا الرسمية. https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/"},
+{t:"كتب الثانوي كلها",c:"كتب",s:"كل صفوف الثانوي بكل المواد. https://ellibrary.moe.gov.eg/Books/Books-sec/"},
+{t:"منصة التعليم الإلكتروني",c:"كتب",s:"منصة الوزارة للتعلم. https://moe.gov.eg/ar/elearningenterypage/e-learning/"}
 ];
 var COL={"تاريخ":["#7a2f2a","#b84a3a"],"جغرافيا":["#2f4a2f","#5c8a4f"],"علوم":["#1f4d5c","#3a8aa0"],"عربي":["#5b3a2e","#96633f"],"إنجليزي":["#2b3a55","#4a6da8"],"برمجة":["#33302f","#6b5a4a"],"متنوع":["#4a2f4a","#8a5a8a"]};
 var root=document.documentElement;
@@ -154,17 +176,32 @@ var likes=JSON.parse(localStorage.getItem("mido-likes")||"[]");
 var q=document.getElementById("q"),list=document.getElementById("list"),none=document.getElementById("none"),newrow=document.getElementById("newrow"),chips=document.getElementById("chips"),listTitle=document.getElementById("listTitle");
 var cat="الكل";
 function grad(c){var p=COL[c]||["#33302f","#6b5a4a"];return "linear-gradient(135deg,"+p[0]+","+p[1]+")";}
+function setText(box,txt){
+  box.textContent="";
+  var parts=txt.split(/(https?:\/\/[^\s]+)/g);
+  for(var i=0;i<parts.length;i++){
+    var p=parts[i];
+    if(!p){continue;}
+    if(p.indexOf("http")===0){
+      var a=document.createElement("a");
+      a.href=p;a.target="_blank";a.rel="noopener";a.textContent="تحميل";
+      a.style.color="var(--accent)";a.style.fontWeight="700";
+      box.appendChild(a);
+    }else{
+      box.appendChild(document.createTextNode(p));
+    }
+  }
+}
 function card(a,i,cls){
   var el=document.createElement("div");
   el.className=cls;
   var body='<div class="body"><h3></h3><small></small>'+(a.code?'<div class="codewrap"><button class="copy" type="button">انسخ الكود</button><pre></pre></div>':'')+'<p></p><div class="tools"><button class="like" data-id="'+i+'" type="button">♥ أعجبني</button></div></div>';
   el.innerHTML='<div class="cover" style="background:'+grad(a.c)+'">'+a.c+'</div>'+body;
   el.querySelector("h3").textContent=a.t;
-  el.querySelector("small").textContent=a.c;
-  if(cls==="hcard"){el.querySelector("p").style.display="none";}
-  else{el.querySelector("p").textContent=a.s;}
+  el.querySelector("small").textContent=a.c;else{setText(el.querySelector("p"),a.s);}
   if(a.code){el.querySelector("pre").textContent=a.code;}
-  if(likes.indexOf(String(i))>-1){el.querySelector(".like").classList.add("on");}return el;
+  if(likes.indexOf(String(i))>-1){el.querySelector(".like").classList.add("on");}
+  return el;
 }
 function buildNew(){
   newrow.innerHTML="";
@@ -230,3 +267,4 @@ render();
 document.getElementById("y").textContent=new Date().getFullYear();
 </script>
 </body></html>
+  if(cls==="hcard"){el.querySelector("p").style.display="none";}
