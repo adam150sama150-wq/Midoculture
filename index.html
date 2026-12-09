@@ -16,24 +16,27 @@ nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 nav a{color:var(--hink);text-decoration:none;font-size:.95rem;white-space:nowrap}
 nav a:hover{color:#f4a261}
 #theme{background:transparent;border:1px solid rgba(255,255,255,.45);color:var(--hink);border-radius:20px;padding:3px 10px;font:inherit;font-size:.82rem;cursor:pointer}
-.hero{text-align:center;padding:60px 16px;background:linear-gradient(135deg,#f4e3c8,#faf6ee)}
+.hero{text-align:center;padding:55px 16px;background:linear-gradient(135deg,#f4e3c8,#faf6ee)}
 html[data-theme=dark] .hero{background:linear-gradient(135deg,#1b232d,#11161d)}
-.hero h1{font-size:2.5rem;color:var(--accent)}
+.hero h1{font-size:2.4rem;color:var(--accent)}
 .hero p{max-width:560px;margin:12px auto 0;color:var(--muted)}
 main{max-width:1000px;margin:auto;padding:20px 16px}
-section{padding:28px 0}
+section{padding:26px 0}
 h2{font-size:1.5rem;margin-bottom:16px;border-inline-start:5px solid var(--accent);padding-inline-start:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--sh)}
-.card h3{margin-bottom:4px;font-size:1.1rem}
-.card small{color:var(--muted);font-size:.8rem}
+.card h3{margin-bottom:4px;font-size:1.08rem}
+.card small{color:var(--accent);font-size:.78rem}
 .card p{margin-top:6px}
-.search{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin-bottom:14px}
+.search{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:4px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .like{margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:3px 12px;font:inherit;font-size:.85rem;cursor:pointer}
 .like.on{color:#e0245e;border-color:#e0245e}
-.codewrap{position:relative;margin-top:8px}
-pre{direction:ltr;text-align:left;background:#111827;color:#e5e7eb;padding:34px 12px 12px;border-radius:8px;overflow:auto;font-size:.85rem}
-.copy{position:absolute;top:6px;left:6px;background:#374151;color:#e5e7eb;border:0;border-radius:6px;padding:3px 10px;font:inherit;font-size:.75rem;cursor:pointer}
+.codewrap{position:relative;margin-top:10px}
+pre{direction:ltr;text-align:left;background:#111827;color:#e5e7eb;padding:34px 12px 12px;border-radius:8px;overflow:auto;font-size:.82rem}
+.copy{position:absolute;top:6px;left:6px;background:#374151;color:#e5e7eb;border:0;border-radius:6px;padding:3px 10px;font:inherit;font-size:.75rem;cursor:pointer}#none{display:none;color:var(--muted);padding:10px 0}
 footer{text-align:center;padding:24px;background:var(--head);color:#aaa;margin-top:30px}
 #top{position:fixed;bottom:18px;left:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:1.2rem;cursor:pointer;display:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
 #top.show{display:block}
@@ -44,52 +47,21 @@ footer{text-align:center;padding:24px;background:var(--head);color:#aaa;margin-t
 <header><div class="bar">
 <div class="logo">Mido <span>culture</span></div>
 <nav>
-<a href="#articles">مقالات</a><a href="#history">تاريخ</a><a href="#arabic">ركن العربي</a><a href="#english">English</a><a href="#code">برمجة</a><a href="#contact">تواصل</a>
+<a href="#articles">مقالات</a><a href="#contact">تواصل</a>
 <button id="theme" type="button">🌙 ليلي</button>
 </nav>
 </div></header>
 
-<div class="hero"><h1>Mido culture</h1><p>مساحة بسيطة بشارك فيها اللي بتعلمه في العربي والإنجليزي والتاريخ والبرمجة.</p></div>
+<div class="hero"><h1>Mido culture</h1><p>مساحة بسيطة بشارك فيها اللي بتعلمه في العربي والإنجليزي والتاريخ والبرمجة، وكل حاجة تخص أي موضوع.</p></div>
 
 <main>
-<section id="articles"><h2>أحدث المقالات</h2>
-<input id="q" class="search" type="search" placeholder="دوّر على مقال...">
-<div class="grid" id="arts">
-<div class="card"><h3>المتحف المصري الكبير</h3><small>30 نوفمبر 2026</small><p>جولة سريعة في المتحف المصري الكبير وأهم اللي بيميزه وليه يستاهل الزيارة.</p><button class="like" data-id="a1" type="button">♥ أعجبني</button></div>
-<div class="card"><h3>ليه بندرس التاريخ؟</h3><small>30 نوفمبر 2026</small><p>التاريخ بيعلمنا نفهم الحاضر ونتعلم من تجارب اللي قبلنا.</p><button class="like" data-id="a2" type="button">♥ أعجبني</button></div>
-<div class="card"><h3>أول خطوة في البرمجة</h3><small>30 نوفمبر 2026</small><p>إزاي تبدأ تتعلم البرمجة من الصفر بخطوات بسيطة ومن غير تعقيد.</p><button class="like" data-id="a3" type="button">♥ أعجبني</button></div>
-<div class="card"><h3>الأهرامات: إزاي اتبنت؟</h3><small>9 ديسمبر 2026</small><p>أشهر النظريات عن بناء الأهرامات، وإزاي المصري القديم قدر يرفع الحجر للقمة.</p><button class="like" data-id="a4" type="button">♥ أعجبني</button></div>
-<div class="card"><h3>الخط العربي وأنواعه</h3><small>9 ديسمبر 2026</small><p>الفرق بين النسخ والثلث والديواني، وليه الخط العربي فن لوحده.</p><button class="like" data-id="a5" type="button">♥ أعجبني</button></div>
-<div class="card"><h3>خمس كلمات إنجليزي بتسمعها كل يوم</h3><small>9 ديسمبر 2026</small><p>كلمات بسيطة بنقابلها كتير ومعناها الحقيقي وإزاي تستخدمها.</p><button class="like" data-id="a6" type="button">♥ أعجبني</button></div>
-</div></section>
-
-<section id="history"><h2>ركن التاريخ</h2><div class="grid">
-<div class="card"><h3>توحيد مصر</h3><p>حوالي سنة 3100 ق.م اتوحدت مصر القديمة بين الوجه القبلي والوجه البحري، وبدأت بعدها الأسرات الفرعونية.</p></div>
-<div class="card"><h3>معركة عين جالوت</h3><p>سنة 1260م انتصر المماليك بقيادة قطز على المغول، وكانت نقطة تحول كبيرة في التاريخ.</p></div>
-<div class="card"><h3>صلاح الدين والقدس</h3><p>سنة 1187م دخل صلاح الدين القدس بعد معركة حطين، وده كان من أهم أحداث الحروب الصليبية.</p></div>
-</div></section>
-
-<section id="arabic"><h2>ركن اللغة العربية</h2><div class="grid">
-<div class="card"><h3>كلمة اليوم</h3><p>الإتقان: إجادة العمل وإحكامه.</p></div>
-<div class="card"><h3>قاعدة نحوية</h3><p>الفاعل مرفوع دايماً. مثال: نجحَ الطالبُ.</p></div>
-<div class="card"><h3>مثل عربي</h3><p>من جدّ وجد، ومن زرع حصد.</p></div>
-</div></section>
-
-<section id="english"><h2>English Corner</h2><div class="grid">
-<div class="card"><h3>Word of the day</h3><p style="direction:ltr;text-align:left">Curious: wanting to learn about things. Example: She is curious about history.</p></div>
-<div class="card"><h3>Grammar tip</h3><p style="direction:ltr;text-align:left">Use "an" before a vowel sound: an apple, an hour.</p></div>
-<div class="card"><h3>Phrasal verb</h3><p style="direction:ltr;text-align:left">Look up: to search for information. Example: Look up the word in a dictionary.</p></div></div></section>
-
-<section id="code"><h2>ركن البرمجة</h2><div class="grid">
-<div class="card"><h3>المتغيرات (Variables)</h3><p>المتغير زي صندوق بنحط فيه قيمة ونديله اسم، وبعدين نستخدمه في أي وقت.</p>
-<div class="codewrap"><button class="copy" type="button">انسخ الكود</button><pre>let name = "Mido";
-console.log(name);</pre></div></div>
-<div class="card"><h3>الدوال (Functions)</h3><p>الدالة كود بنكتبه مرة ونستخدمه كل مرة نحتاجه، بدل ما نكرر نفس السطور.</p>
-<div class="codewrap"><button class="copy" type="button">انسخ الكود</button><pre>function welcome(name) {
-  return "أهلاً " + name;
-}
-console.log(welcome("Mido"));</pre></div></div>
-</div></section>
+<section id="articles">
+<h2>المقالات والمواضيع</h2>
+<input id="q" class="search" type="search" placeholder="ابحث عن أي موضوع...">
+<div id="chips" class="chips"></div>
+<div class="grid" id="list"></div>
+<p id="none">مفيش نتائج بالكلمة دي، جرّب كلمة تانية.</p>
+</section>
 
 <section id="contact"><h2>تواصل معنا</h2><div class="card"><p>للتواصل على واتساب: <a href="https://wa.me/201029072392">01029072392</a></p></div></section>
 </main>
@@ -97,6 +69,54 @@ console.log(welcome("Mido"));</pre></div></div>
 <footer>© <span id="y"></span> Mido culture</footer>
 <button id="top" type="button" title="ارجع لفوق">↑</button>
 <script>
+var arts=[
+{t:"المتحف المصري الكبير",c:"تاريخ",s:"أكبر متحف في العالم مخصص لحضارة واحدة، وبيضم مجموعة توت عنخ آمون كاملة."},
+{t:"ليه بندرس التاريخ؟",c:"تاريخ",s:"التاريخ بيعلمنا نفهم الحاضر ونتعلم من تجارب اللي قبلنا."},
+{t:"توحيد مصر",c:"تاريخ",s:"حوالي سنة 3100 ق.م اتوحدت مصر بين الوجه القبلي والبحري، وبدأت بعدها الأسرات الفرعونية."},
+{t:"معركة عين جالوت",c:"تاريخ",s:"سنة 1260م انتصر المماليك بقيادة قطز على المغول، وكانت نقطة تحول كبيرة في التاريخ."},
+{t:"صلاح الدين والقدس",c:"تاريخ",s:"سنة 1187م دخل صلاح الدين القدس بعد معركة حطين، وده كان من أهم أحداث الحروب الصليبية."},
+{t:"مكتبة الإسكندرية القديمة",c:"تاريخ",s:"كانت من أكبر مراكز العلم في العالم القديم، واتجمعت فيها مخطوطات من كل الحضارات."},
+{t:"الثورة الصناعية",c:"تاريخ",s:"بدأت في إنجلترا في القرن 18، وحولت الإنتاج من الشغل اليدوي للماكينات والمصانع."},
+{t:"الحرب العالمية الأولى",c:"تاريخ",s:"حرب كبيرة من 1914 لـ 1918 بين دول الحلفاء ودول المركز، وغيّرت خريطة أوروبا."},
+{t:"نهر النيل",c:"جغرافيا",s:"من أطول أنهار العالم، بيعدي على 11 دولة ويصب في البحر المتوسط، ومصر بتعتمد عليه في المياه."},
+{t:"الصحراء الكبرى",c:"جغرافيا",s:"أكبر صحراء حارة في العالم، وموجودة في شمال أفريقيا ومساحتها قريبة من مساحة أمريكا كلها."},
+{t:"البحر الأحمر",c:"جغرافيا",s:"بحر بين أفريقيا وآسيا، مشهور بالشعب المرجانية وأماكن الغوص فيه."},
+{t:"قارات العالم",c:"جغرافيا",s:"سبع قارات، أكبرها آسيا وأصغرها أستراليا، وكل قارة ليها مناخ وطبيعة مختلفة."},
+{t:"دورة الماء في الطبيعة",c:"علوم",s:"الشمس بتبخر المية من البحر، البخار بيتكاثف سحاب، وبعدها المطر بيرجع المية للأرض تاني."},
+{t:"الخلية",c:"علوم",s:"أصغر وحدة بناء في الكائن الحي، وفيها النواة اللي شايلة المعلومات الوراثية."},{t:"الجاذبية",c:"علوم",s:"قوة بتشد الأجسام لبعض، وهي اللي بتخلي الكواكب تلف حوالين الشمس وإحنا واقفين على الأرض."},
+{t:"المجموعة الشمسية",c:"علوم",s:"الشمس وتمانية كواكب بتلف حواليها، وأقرب كوكب ليها عطارد وأبعدها نبتون."},
+{t:"الكهرباء",c:"علوم",s:"حركة الإلكترونات في الموصلات، وبنستخدمها في كل حاجة تقريباً من اللمبة للموبايل."},
+{t:"كلمة اليوم: الإتقان",c:"عربي",s:"الإتقان معناه إجادة العمل وإحكامه، ومنه الحديث: إن الله يحب إذا عمل أحدكم عملاً أن يتقنه."},
+{t:"الفاعل مرفوع",c:"عربي",s:"الفاعل دايماً مرفوع، وعلامة رفعه الضمة في المفرد. مثال: نجحَ الطالبُ."},
+{t:"مثل عربي",c:"عربي",s:"من جدّ وجد، ومن زرع حصد. يعني التعب بيرجع بنتيجة."},
+{t:"الخط العربي وأنواعه",c:"عربي",s:"من أشهر أنواعه النسخ والثلث والديواني والرقعة، وكل نوع ليه استخدامه وشكله."},
+{t:"التشبيه في البلاغة",c:"عربي",s:"تشبيه حاجة بحاجة تانية بأداة زي الكاف. مثال: العلمُ كالنورِ."},
+{t:"Curious",c:"إنجليزي",s:"معناها حابب يتعلم ويعرف. Example: She is curious about history."},
+{t:"a و an",c:"إنجليزي",s:"بنستخدم an قبل صوت متحرك: an apple, an hour. و a قبل صوت ساكن: a book."},
+{t:"Look up",c:"إنجليزي",s:"معناها تدوّر على معلومة. Example: Look up the word in a dictionary."},
+{t:"Present simple",c:"إنجليزي",s:"للعادات والحقائق. Example: I study every day. وبنزود s مع he/she/it."},
+{t:"Past simple",c:"إنجليزي",s:"لحاجة خلصت في الماضي. Example: I studied yesterday. الأفعال المنتظمة بتاخد ed."},
+{t:"المتغيرات (Variables)",c:"برمجة",s:"المتغير زي صندوق بنحط فيه قيمة ونديله اسم، وبعدين نستخدمه في أي وقت.",code:`let name = "Mido";
+console.log(name);`},
+{t:"الدوال (Functions)",c:"برمجة",s:"الدالة كود بنكتبه مرة ونستخدمه كل مرة نحتاجه، بدل ما نكرر نفس السطور.",code:`function welcome(name) {
+  return "أهلاً " + name;
+}
+console.log(welcome("Mido"));`},
+{t:"الشروط (if)",c:"برمجة",s:"بنخلي الكود ياخد قرار: لو الشرط صح نفّذ حاجة، لو غلط نفّذ حاجة تانية.",code:`let age = 20;
+if (age >= 18) {
+  console.log("بالغ");
+} else {
+  console.log("صغير");
+}`},
+{t:"الحلقات (for)",c:"برمجة",s:"بنكرر نفس الكود عدد مرات من غير ما نكتبه كل مرة.",code:`for (let i = 1; i <= 5; i++) {
+  console.log(i);
+}`},
+{t:"النوم والصحة",c:"متنوع",s:"النوم الكافي بيحسن التركيز والذاكرة، وقلة النوم بتأثر على المذاكرة والمزاج."},
+{t:"تقنية بومودورو",c:"متنوع",s:"٢٥ دقيقة تركيز على حاجة واحدة، وبعدها ٥ دقايق راحة، وبتتكرر. بتساعد على بدء المذاكرة."},
+{t:"كرة القدم",c:"متنوع",s:"أشهر لعبة في العالم، كل فريق ١١ لاعب، والماتش ٩٠ دقيقة على شوطين."},
+{t:"الموسيقى",c:"متنوع",s:"نغمات وإيقاع بيتجمعوا مع بعض، والمقامات هي اللي بتحدد طابع اللحن الشرقي."},
+{t:"الأكل الصحي",c:"متنوع",s:"التنويع والتوازن أهم من المنع: خضار وفاكهة وبروتين ومية كفاية طول اليوم."}
+];
 var root=document.documentElement;
 var saved=localStorage.getItem("mido-theme");
 if(saved){root.setAttribute("data-theme",saved);}
@@ -104,46 +124,69 @@ var tbtn=document.getElementById("theme");
 function paint(){tbtn.textContent=root.getAttribute("data-theme")==="dark"?"☀️ نهاري":"🌙 ليلي";}
 paint();
 tbtn.onclick=function(){
-  var d=root.getAttribute("data-theme")==="dark";
-  if(d){root.removeAttribute("data-theme");localStorage.setItem("mido-theme","light");}
-  else{root.setAttribute("data-theme","dark");localStorage.setItem("mido-theme","dark");}
+  if(root.getAttribute("data-theme")==="dark"){root.removeAttribute("data-theme");localStorage.setItem("mido-theme","light");}else{root.setAttribute("data-theme","dark");localStorage.setItem("mido-theme","dark");}
   paint();
 };
 var likes=JSON.parse(localStorage.getItem("mido-likes")||"[]");
-var btns=document.querySelectorAll(".like");
-for(var i=0;i<btns.length;i++){
-  var b=btns[i];
-  if(likes.indexOf(b.getAttribute("data-id"))>-1){b.classList.add("on");}
-  b.onclick=function(){
-    var id=this.getAttribute("data-id");
-    var k=likes.indexOf(id);
-    if(k>-1){likes.splice(k,1);this.classList.remove("on");}
-    else{likes.push(id);this.classList.add("on");}
-    localStorage.setItem("mido-likes",JSON.stringify(likes));
-  };
+var cats=["الكل"];
+for(var i=0;i<arts.length;i++){if(cats.indexOf(arts[i].c)<0){cats.push(arts[i].c);}}
+var cat="الكل";
+var chips=document.getElementById("chips");
+for(var j=0;j<cats.length;j++){
+  var b=document.createElement("button");
+  b.className="chip"+(cats[j]===cat?" on":"");
+  b.type="button";b.textContent=cats[j];b.setAttribute("data-c",cats[j]);
+  chips.appendChild(b);
 }
+chips.onclick=function(e){
+  var t=e.target;
+  if(!t.getAttribute||!t.getAttribute("data-c")){return;}
+  cat=t.getAttribute("data-c");
+  var all=chips.querySelectorAll(".chip");
+  for(var k=0;k<all.length;k++){all[k].classList.toggle("on",all[k].getAttribute("data-c")===cat);}
+  render();
+};
 var q=document.getElementById("q");
-q.oninput=function(){
+var list=document.getElementById("list");
+var none=document.getElementById("none");
+function render(){
   var v=q.value.trim().toLowerCase();
-  var cards=document.querySelectorAll("#arts .card");
-  for(var j=0;j<cards.length;j++){
-    cards[j].style.display=cards[j].textContent.toLowerCase().indexOf(v)>-1?"":"none";
+  list.innerHTML="";
+  var n=0;
+  for(var i=0;i<arts.length;i++){
+    var a=arts[i];
+    if(cat!=="الكل"&&a.c!==cat){continue;}
+    if(v&&(a.t+" "+a.s+" "+a.c).toLowerCase().indexOf(v)<0){continue;}
+    n++;
+    var el=document.createElement("div");
+    el.className="card";
+    var h="<h3>"+a.t+"</h3><small>"+a.c+"</small><p>"+a.s+"</p>";
+    if(a.code){h+='<div class="codewrap"><button class="copy" type="button">انسخ الكود</button><pre>'+a.code+"</pre></div>";}
+    h+='<button class="like" data-id="'+i+'" type="button">♥ أعجبني</button>';
+    el.innerHTML=h;
+    if(likes.indexOf(String(i))>-1){el.querySelector(".like").classList.add("on");}
+    list.appendChild(el);
+  }
+  none.style.display=n?"none":"block";
+}
+list.onclick=function(e){
+  var t=e.target;
+  if(t.classList.contains("like")){
+    var id=t.getAttribute("data-id");
+    var k=likes.indexOf(id);
+    if(k>-1){likes.splice(k,1);t.classList.remove("on");}
+    else{likes.push(id);t.classList.add("on");}
+    localStorage.setItem("mido-likes",JSON.stringify(likes));
+  }
+  if(t.classList.contains("copy")){
+    var txt=t.parentNode.querySelector("pre").textContent;
+    var done=function(){t.textContent="اتنسخ ✓";setTimeout(function(){t.textContent="انسخ الكود";},1500);};
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,done);}
+    else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(err){}document.body.removeChild(ta);done();}
   }
 };
-var tops=document.querySelectorAll(".copy");
-for(var m=0;m<tops.length;m++){
-  tops[m].onclick=function(){
-    var txt=this.parentNode.querySelector("pre").textContent;
-    var btn=this;
-    var done=function(){btn.textContent="اتنسخ ✓";setTimeout(function(){btn.textContent="انسخ الكود";},1500);};
-    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,done);}
-    else{
-      var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
-      try{document.execCommand("copy");}catch(e){}
-      document.body.removeChild(ta);done();
-    }
-  };
-}
+q.oninput=render;
+render();
 var top=document.getElementById("top");
 window.onscroll=function(){top.classList.toggle("show",window.scrollY>300);};
 top.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
