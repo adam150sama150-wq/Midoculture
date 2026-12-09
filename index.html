@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="dark">
-<!--build:9-->
+<!--build:10-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -14,6 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mido culture">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#0b0f14;--card:#131a22;--card2:#182230;--line:#22303c;--txt:#e8eef4;--muted:#93a4b3;--accent:#ff6b4a;--ok:#2ec27e;--r:16px}
 html[data-theme="light"]{--bg:#f5f7f9;--card:#ffffff;--card2:#eef2f6;--line:#e2e8ee;--txt:#101a23;--muted:#5f6f7c;--accent:#e2542f}
@@ -368,6 +373,7 @@ var tt=document.getElementById("top");
 window.addEventListener("scroll",function(){tt.classList.toggle("show",window.scrollY>500);});
 tt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
 document.getElementById("y").textContent=new Date().getFullYear();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 if(localStorage.getItem("mido-theme")==="light"){root.setAttribute("data-theme","light");document.getElementById("themeBtn").textContent="☀";}
 render();
 var hm=/^#t(\d+)$/.exec(location.hash||"");
