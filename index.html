@@ -37,7 +37,81 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .gcard .body{padding:10px 12px}
 .gcard h3{font-size:.9rem;font-weight:600;line-height:1.45}
 .gcard small{font-size:.72rem;color:var(--muted)}
-.gcard p{font-size:.78rem;color:var(--muted);margin-top:4px}{t:"Past simple",c:"إنجليزي",s:"لحاجة خلصت في الماضي. Example: I studied yesterday. الأفعال المنتظمة بتاخد ed."},
+.gcard p{font-size:.78rem;color:var(--muted);margin-top:4px}
+.tools{display:flex;gap:8px;align-items:center;margin-top:8px}
+.like{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:2px 10px;font:inherit;font-size:.72rem;cursor:pointer}
+.like.on{color:#ff5c8a;border-color:#ff5c8a}
+.codewrap{position:relative;margin-top:8px}
+pre{direction:ltr;text-align:left;background:#0b0f14;color:#e5e7eb;padding:30px 10px 10px;border-radius:10px;overflow:auto;font-size:.75rem}
+.copy{position:absolute;top:5px;left:5px;background:#374151;color:#e5e7eb;border:0;border-radius:6px;padding:2px 8px;font:inherit;font-size:.7rem;cursor:pointer}
+#none{display:none;color:var(--muted);padding:14px 0;font-size:.9rem}
+footer{text-align:center;padding:26px 16px;color:var(--muted);font-size:.78rem}nav.bottom{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px;z-index:20}
+nav.bottom button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:2px 10px}
+nav.bottom button b{font-size:1.15rem;font-weight:400}
+nav.bottom button.on{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<div class="hello">أهلاً بيك</div>
+<div class="brand">Mido <span>culture</span></div>
+</div>
+<div class="avatar">M</div>
+</header>
+
+<div class="wrap">
+<div class="searchbox">🔍<input id="q" type="search" placeholder="ابحث عن أي موضوع..."></div>
+
+<div class="sechead"><h2>مواضيع جديدة</h2><button class="all" id="allNew" type="button">الكل</button></div>
+<div class="hrow" id="newrow"></div>
+
+<div class="sechead"><h2>الأقسام</h2></div>
+<div class="chips" id="chips"></div>
+
+<div class="sechead"><h2 id="listTitle">كل المواضيع</h2></div>
+<div class="grid" id="list"></div>
+<p id="none">مفيش نتائج بالكلمة دي، جرّب كلمة تانية.</p>
+</div>
+
+<footer>© <span id="y"></span> Mido culture · <a href="https://wa.me/201029072392" style="color:var(--accent)">تواصل واتساب</a></footer>
+
+<nav class="bottom">
+<button id="navHome" type="button"><b>⌂</b>الرئيسية</button>
+<button id="navSearch" type="button"><b>🔍</b>بحث</button>
+<button id="navCats" type="button"><b>☰</b>الأقسام</button>
+<button id="navTheme" type="button"><b>☀</b>نهاري</button>
+</nav>
+
+<script>
+var arts=[
+{t:"المتحف المصري الكبير",c:"تاريخ",s:"أكبر متحف في العالم مخصص لحضارة واحدة، وبيضم مجموعة توت عنخ آمون كاملة."},
+{t:"ليه بندرس التاريخ؟",c:"تاريخ",s:"التاريخ بيعلمنا نفهم الحاضر ونتعلم من تجارب اللي قبلنا."},
+{t:"توحيد مصر",c:"تاريخ",s:"حوالي سنة 3100 ق.م اتوحدت مصر بين الوجه القبلي والبحري، وبدأت بعدها الأسرات الفرعونية."},
+{t:"معركة عين جالوت",c:"تاريخ",s:"سنة 1260م انتصر المماليك بقيادة قطز على المغول، وكانت نقطة تحول كبيرة في التاريخ."},
+{t:"صلاح الدين والقدس",c:"تاريخ",s:"سنة 1187م دخل صلاح الدين القدس بعد معركة حطين، وده كان من أهم أحداث الحروب الصليبية."},
+{t:"مكتبة الإسكندرية القديمة",c:"تاريخ",s:"كانت من أكبر مراكز العلم في العالم القديم، واتجمعت فيها مخطوطات من كل الحضارات."},
+{t:"الثورة الصناعية",c:"تاريخ",s:"بدأت في إنجلترا في القرن 18، وحولت الإنتاج من الشغل اليدوي للماكينات والمصانع."},
+{t:"الحرب العالمية الأولى",c:"تاريخ",s:"حرب كبيرة من 1914 لـ 1918 بين دول الحلفاء ودول المركز، وغيّرت خريطة أوروبا."},
+{t:"نهر النيل",c:"جغرافيا",s:"من أطول أنهار العالم، بيعدي على 11 دولة ويصب في البحر المتوسط، ومصر بتعتمد عليه في المياه."},
+{t:"الصحراء الكبرى",c:"جغرافيا",s:"أكبر صحراء حارة في العالم، وموجودة في شمال أفريقيا ومساحتها قريبة من مساحة أمريكا كلها."},
+{t:"البحر الأحمر",c:"جغرافيا",s:"بحر بين أفريقيا وآسيا، مشهور بالشعب المرجانية وأماكن الغوص فيه."},
+{t:"قارات العالم",c:"جغرافيا",s:"سبع قارات، أكبرها آسيا وأصغرها أستراليا، وكل قارة ليها مناخ وطبيعة مختلفة."},
+{t:"دورة الماء في الطبيعة",c:"علوم",s:"الشمس بتبخر المية من البحر، البخار بيتكاثف سحاب، وبعدها المطر بيرجع المية للأرض تاني."},
+{t:"الخلية",c:"علوم",s:"أصغر وحدة بناء في الكائن الحي، وفيها النواة اللي شايلة المعلومات الوراثية."},
+{t:"الجاذبية",c:"علوم",s:"قوة بتشد الأجسام لبعض، وهي اللي بتخلي الكواكب تلف حوالين الشمس وإحنا واقفين على الأرض."},
+{t:"المجموعة الشمسية",c:"علوم",s:"الشمس وتمانية كواكب بتلف حواليها، وأقرب كوكب ليها عطارد وأبعدها نبتون."},
+{t:"الكهرباء",c:"علوم",s:"حركة الإلكترونات في الموصلات، وبنستخدمها في كل حاجة تقريباً من اللمبة للموبايل."},
+{t:"كلمة اليوم: الإتقان",c:"عربي",s:"الإتقان معناه إجادة العمل وإحكامه، ومنه الحديث: إن الله يحب إذا عمل أحدكم عملاً أن يتقنه."},{t:"الفاعل مرفوع",c:"عربي",s:"الفاعل دايماً مرفوع، وعلامة رفعه الضمة في المفرد. مثال: نجحَ الطالبُ."},
+{t:"مثل عربي",c:"عربي",s:"من جدّ وجد، ومن زرع حصد. يعني التعب بيرجع بنتيجة."},
+{t:"الخط العربي وأنواعه",c:"عربي",s:"من أشهر أنواعه النسخ والثلث والديواني والرقعة، وكل نوع ليه استخدامه وشكله."},
+{t:"التشبيه في البلاغة",c:"عربي",s:"تشبيه حاجة بحاجة تانية بأداة زي الكاف. مثال: العلمُ كالنورِ."},
+{t:"Curious",c:"إنجليزي",s:"معناها حابب يتعلم ويعرف. Example: She is curious about history."},
+{t:"a و an",c:"إنجليزي",s:"بنستخدم an قبل صوت متحرك: an apple, an hour. و a قبل صوت ساكن: a book."},
+{t:"Look up",c:"إنجليزي",s:"معناها تدوّر على معلومة. Example: Look up the word in a dictionary."},
+{t:"Present simple",c:"إنجليزي",s:"للعادات والحقائق. Example: I study every day. وبنزود s مع he/she/it."},
+{t:"Past simple",c:"إنجليزي",s:"لحاجة خلصت في الماضي. Example: I studied yesterday. الأفعال المنتظمة بتاخد ed."},
 {t:"المتغيرات (Variables)",c:"برمجة",s:"المتغير زي صندوق بنحط فيه قيمة ونديله اسم، وبعدين نستخدمه في أي وقت.",code:`let name = "Mido";
 console.log(name);`},
 {t:"الدوال (Functions)",c:"برمجة",s:"الدالة كود بنكتبه مرة ونستخدمه كل مرة نحتاجه، بدل ما نكرر نفس السطور.",code:`function welcome(name) {
@@ -72,7 +146,8 @@ if (age >= 18) {
 {t:"الدرس ٢: حركات التحرر ضد الاحتلال الفرنسي والإيطالي",c:"منهج التاريخ",s:"الاستعمار الفرنسي في الجزائر والإيطالي في ليبيا، وآليات السيطرة، واستراتيجيات المقاومة المسلحة والسياسية."},
 {t:"الدرس ٣: حركات التحرر ضد النفوذ البريطاني",c:"منهج التاريخ",s:"النفوذ البريطاني في الوطن العربي، وأدوات السيطرة السياسية والاجتماعية، والمقاومة الوطنية."},
 {t:"الدرس ٤: الدور المصري الإقليمي والعالمي",c:"منهج التاريخ",s:"دور مصر في دعم حركات التحرر: التنسيق العربي، والدعم السياسي والثقافي، وبناء الوعي والهوية."},
-{t:"التاريخ المصري (١)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الأول. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EgyptianHistory-Ar-EB-part1.pdf"},{t:"التاريخ المصري (٢)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الثاني. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EgyptianHistory-Ar-EB-part2.pdf"},
+{t:"التاريخ المصري (١)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الأول. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EgyptianHistory-Ar-EB-part1.pdf"},
+{t:"التاريخ المصري (٢)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الثاني. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/EgyptianHistory-Ar-EB-part2.pdf"},
 {t:"اللغة العربية (١)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الأول. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Arabic-EB-part1.pdf"},
 {t:"اللغة العربية (٢)",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب الطالب الجزء الثاني. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Arabic-EB-part2.pdf"},
 {t:"اللغة العربية — القصة",c:"كتب",s:"البكالوريا · تانية ثانوي · كتاب القصة. https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Story-Ar-EB.pdf"},
@@ -90,7 +165,8 @@ if (age >= 18) {
 {t:"English — تالتة ثانوي",c:"كتب",s:"الثانوي العام · الصف الثالث · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf"},
 {t:"التاريخ — تالتة ثانوي",c:"كتب",s:"الثانوي العام · الصف الثالث · كتاب الطالب. https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/History_Sec3.pdf"},
 {t:"المنصة الرسمية للكتب",c:"كتب",s:"كل كتب الوزارة في مكان واحد. https://ellibrary.moe.gov.eg/"},
-{t:"قسم البكالوريا",c:"كتب",s:"كتب البكالوريا الرسمية. https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/"},{t:"كتب الثانوي كلها",c:"كتب",s:"كل صفوف الثانوي بكل المواد. https://ellibrary.moe.gov.eg/Books/Books-sec/"},
+{t:"قسم البكالوريا",c:"كتب",s:"كتب البكالوريا الرسمية. https://ellibrary.moe.gov.eg/EgyptianBaccalaureate/"},
+{t:"كتب الثانوي كلها",c:"كتب",s:"كل صفوف الثانوي بكل المواد. https://ellibrary.moe.gov.eg/Books/Books-sec/"},
 {t:"منصة التعليم الإلكتروني",c:"كتب",s:"منصة الوزارة للتعلم. https://moe.gov.eg/ar/elearningenterypage/e-learning/"}
 ];
 var COL={"تاريخ":["#7a2f2a","#b84a3a"],"جغرافيا":["#2f4a2f","#5c8a4f"],"علوم":["#1f4d5c","#3a8aa0"],"عربي":["#5b3a2e","#96633f"],"إنجليزي":["#2b3a55","#4a6da8"],"برمجة":["#33302f","#6b5a4a"],"متنوع":["#4a2f4a","#8a5a8a"]};
@@ -173,7 +249,8 @@ document.body.addEventListener("click",function(e){
   if(t.classList.contains("copy")){
     var txt=t.parentNode.querySelector("pre").textContent;
     var done=function(){t.textContent="اتنسخ ✓";setTimeout(function(){t.textContent="انسخ الكود";},1500);};
-    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,done);}else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(err){}document.body.removeChild(ta);done();}
+    if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done,done);}
+    else{var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(err){}document.body.removeChild(ta);done();}
   }
 });
 q.oninput=render;
@@ -193,12 +270,3 @@ render();
 document.getElementById("y").textContent=new Date().getFullYear();
 </script>
 </body></html>
-.tools{display:flex;gap:8px;align-items:center;margin-top:8px}
-.like{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:20px;padding:2px 10px;font:inherit;font-size:.72rem;cursor:pointer}
-.like.on{color:#ff5c8a;border-color:#ff5c8a}
-.codewrap{position:relative;margin-top:8px}
-pre{direction:ltr;text-align:left;background:#0b0f14;color:#e5e7eb;padding:30px 10px 10px;border-radius:10px;overflow:auto;font-size:.75rem}
-.copy{position:absolute;top:5px;left:5px;background:#374151;color:#e5e7eb;border:0;border-radius:6px;padding:2px 8px;font:inherit;font-size:.7rem;cursor:pointer}
-#none{display:none;color:var(--muted);padding:14px 0;font-size:.9rem}
-footer{text-align:center;padding:26px 16px;color:var(--muted);font-size:.78rem}nav.bottom{position:fixed;bottom:0;right:0;left:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px;z-index:20}
-nav.bottom button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:.68rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:2px 10px}
